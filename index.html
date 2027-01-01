@@ -102,7 +102,7 @@ body.peek #shut{visibility:hidden}
 .arr.on i{font-size:20px;line-height:22px}
 
 /* 下の表示は薄く低く */
-#dock{gap:3px!important;bottom:calc(13px + env(safe-area-inset-bottom))!important}
+#lkn{flex:none;display:flex;align-items:center;height:30px;border:2px solid #ff3b2b;border-radius:999px;background:#0d23381f;pointer-events:auto;color:#fff;text-shadow:0 0 4px #000,0 1px 2px #000c}#lkn[hidden]{display:none}#lkn button{border:0;background:none;color:inherit;width:40px;height:100%;font-size:19px;padding:0}#lkn b{min-width:52px;text-align:center;font-size:13px}#dock #vw #eye{border:2px solid #ff3b2b;color:#fff}#dock #vw #eye[aria-pressed=true],#lkn.on{background:#e0301e;border-color:#ff3b2b;color:#fff;text-shadow:none}#over{position:fixed;right:4px;top:calc(7px + env(safe-area-inset-top));z-index:5;pointer-events:auto;font-size:11px;min-width:0!important;padding:0 7px!important;height:28px!important;color:#fff;background:#0d23381f}body:not(.menu) #over{display:none}#dock{gap:3px!important;bottom:calc(13px + env(safe-area-inset-bottom))!important}
 #dock #vw button,#dock #btn>button,#dock #over,#dock #ctx,#dock #ctx .stp,#dock #ctx .sl{height:26px!important;min-height:0!important;font-size:11px!important}
 #dock #btn>#play{font-size:10px!important}
 #dock #vw button,#dock #btn>button,#dock #over,#dock #ctx,#dock #btn>#shut{background:#0d23381f;border-color:#fff8}
@@ -162,10 +162,11 @@ body.plan #cp{top:104px!important}
 <div id="joy" hidden><i></i></div>
 <div id="volV" class="vs mo" role="slider" tabindex="0" aria-label="音量" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><b id="volN"></b><div class="vt"><i></i></div><small>音量</small></div><input id="vol" type="range" min="0" max="100" value="60" hidden>
 <div id="alt" class="vs" role="slider" tabindex="0" aria-label="高度" aria-orientation="vertical" aria-valuemin="1.6" aria-valuemax="3000"><b id="altN"></b><div class="vt" id="altT"><i id="altK"></i></div><small>高度</small></div>
+<button id="over" class="pill mo" type="button" aria-label="今いる地点の上空を通る少し前へ">上空<br>通過</button>
 <div id="dock">
 <div id="ctx"><div id="who" class="stp " role="group" aria-label="機体"><button type="button" aria-label="前へ">‹</button><button type="button" class="l"></button><button type="button" aria-label="次へ">›</button></div><label class="sl" id="seeL"><span id="seeT">機体透かし</span><input id="see" type="range" min="0" max="100" value="0"><span id="seeN">0%</span><button id="front" type="button">正面</button></label><button id="shade" class="pill" type="button" hidden>シェード：開く</button></div>
-<div id="vw" class="mo" role="group" aria-label="視点"><button id="eye" type="button">目で追う</button></div>
-<div id="skR"><button id="over" class="pill mo" type="button" aria-label="今いる地点の上空を通る少し前へ">上空<br>通過</button><div id="skW" class="mo"><div id="skT"><div id="skB"></div><div id="skM"></div><div id="skP"></div><input id="skI" type="range" min="0" max="100" step="1" value="0" aria-label="時刻"></div><div id="skU" hidden></div></div></div>
+<div id="vw" class="mo" role="group" aria-label="視点"><button id="eye" type="button">ロックオン</button></div>
+<div id="skR"><div id="lkn" class="mo" role="group" aria-label="ロックオンする機体"><button type="button" aria-label="前の機体">‹</button><b></b><button type="button" aria-label="次の機体">›</button></div><div id="skW" class="mo"><div id="skT"><div id="skB"></div><div id="skM"></div><div id="skP"></div><input id="skI" type="range" min="0" max="100" step="1" value="0" aria-label="時刻"></div><div id="skU" hidden></div></div></div>
 <div id="btn"><button id="play" class="pill mo" type="button" aria-label="一時停止">❚❚</button><label id="shut" class="mo"><span id="shN">⏪　⏩</span><input id="shI" type="range" min="-3" max="3" step="1" value="0" aria-label="巻き戻し・早送り"></label><button id="menu" type="button" aria-expanded="false">メニュー</button><button id="helpB" type="button" class="pill">操作説明</button></div></div>
 <div id="cr"><span id="crT"></span><span class="mo"><span id="crN"></span><span id="st"></span></span></div>
 <div id="map" hidden><canvas id="mapC"></canvas><div id="mapH"><span id="mapT"></span><button id="mapX" type="button">閉じる</button></div><div id="mapZ"><button id="mapP" type="button" aria-label="地図を大きく">＋</button><button id="mapM" type="button" aria-label="地図を小さく">－</button></div><div id="mapF"><div class="row" id="mapS" role="group" aria-label="主な場所"></div><div id="mapB"><button id="mapR" type="button">戻る</button><button id="mapGo" type="button" disabled>ここから見る</button></div><small id="mapN"></small></div></div>
@@ -600,7 +601,7 @@ function setMode(v){if(v===tr)return;tr=v;CITY.visible=v;document.body.classList
 const cr_=()=>{$('#crT').innerHTML=tr?'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 地理院タイル（全国最新写真）</a>・国土交通省 PLATEAU を加工・非公式のファン制作・非営利':'非公式のファン制作・非営利　国土交通省 PLATEAU を加工';$('#crN').textContent=tr?'　街の道筋は推定　':'　飛び方は推定を含む　';};cr_();
 // 初めの場所と時刻へ戻す。現在地を切り替えて範囲が変わるたびに働く
 function home(){const h=HOME[day];Object.assign(DR,{x:h[0],y:h[1],z:h[2],set:false});go(10);}
-function area(v){spSet(0);fo=0;me=1;see=0;gsee=0;$('#see').value=0;$('#seeN').textContent='0%';DR.set=false;if(v===tr)setDay(day);else setMode(v);GP.set(0,0,0);setPlay(true);setEye(true);if(tr){ch0();go(5);}else home();areaBox();plO=-1;plHead();cityWait();}
+function area(v){spSet(0);fo=0;me=1;see=0;gsee=0;$('#see').value=0;$('#seeN').textContent='0%';DR.set=false;lkS();if(v===tr)setDay(day);else setMode(v);GP.set(0,0,0);setPlay(true);setEye(true);if(tr){ch0();go(5);}else home();areaBox();plO=-1;plHead();cityWait();}
 // 完全版の地図を読み込んでいる間の表示: 最初の写真と、近くの区画がそろうまで
 let ldT=0;function cityWait(){const e=$('#cityLd');clearInterval(ldT);e.hidden=!tr;if(!tr)return;let q=0;ldT=setInterval(()=>{q=CJ&&!busy?q+1:0;if(!tr||!cityP||q>4){clearInterval(ldT);e.hidden=true;}},250);}
 // 左上の「完全版」入・切。入の間は、中央が演目ではなく場所選びになる
@@ -631,13 +632,13 @@ const CH={a:0,e:0,d:0,x:0,y:0},ch0=()=>Object.assign(CH,{x:0,y:0},tr?{a:2.7,e:.4
 let hintT=0;const hint=(s,t=6000)=>{const h=$('#hint');h.textContent=s;h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,t);};
 // 望遠: 地上の場所とコックピット。倍率ZM。 追う機体: fo(0=全体)、乗る・そばを飛ぶ機体: me
 let cur=null;let ZM=1,FB=cam.fov,fo=0,WF=0;const lens=q=>{ZM=Math.max(.7,Math.min(view===8?6:16,ZM*q));hint(ZM.toFixed(1)+'倍',900);};
-const near_=()=>view===5||view===8,tk=()=>near_()?me:fo,whoS=()=>{const k=tk();$('#who .l').textContent=me+'番機';$('#num').hidden=!k&&view!==10;$('#num').textContent='';};
+const lkS=()=>{$('#lkn b').textContent=fo?fo+'番機':'全機';$('#lkn').hidden=view===5||view===8;},near_=()=>view===5||view===8,tk=()=>near_()?me:fo,whoS=()=>{const k=tk();$('#who .l').textContent=me+'番機';$('#num').hidden=!k&&view!==10;$('#num').textContent='';};
 // 2本指で横にずらす: 指でつかんだ景色を動かす向き
 function slide(dx,dy){if(view===4){pan(dx,dy);return;}if(view===5){const k=CH.d*2*Math.tan(cam.fov*Math.PI/360)/innerHeight;CH.x=Math.max(-80,Math.min(80,CH.x-dx*k));CH.y=Math.max(-80,Math.min(80,CH.y+dy*k));return;}if(view===8||view===9)return;const k=view===10?Math.max(.15,cam.position.y*.0022):cam.position.y>60?1.5:cam.position.y>12?.22:.15,S=Math.sin(yaw),C=Math.cos(yaw);cam.position.x+=(-dx*C-dy*S)*k;cam.position.z+=(dx*S-dy*C)*k;}
 const pinch=q=>{view===4?zoom(q):view===5?chz(q):lens(1/q);};
 // 戻る：最後に立っていた場所を覚える（高度計で上がる前・他の視点へ移る前）
 let BKH=null,lifted=false;const keepHome=()=>{if(view===10&&!lifted&&DR.set)BKH={x:DR.x,y:DR.y,z:DR.z,yaw,pit};};
-function go(i){if(i!==10)keepHome();if(view===8&&i!==8)awayT=performance.now();view=i;const q=VIEWS[i];if(q.length>1){cam.position.set(q[1],q[2],q[3]);if(i===2&&!eye){pit=1.2;}}under(i===9||i===10&&tr);solid.visible=i!==9;if(i===10){cam.position.set(DR.x,DR.y,DR.z);npT=0;altS='';np=null;}npPin();ZM=i===9?3:1;tuner.place();$('#alt').classList.toggle('on',i===10);$('#alt').classList.toggle('ro',i!==10);$('#seeL').hidden=i!==8&&i!==5;seeShow(see);$('#seeT').textContent='透過率';$('#front').hidden=i!==8;whoS();if(i!==5&&i!==8)fo=0;$('#who').hidden=i!==8&&i!==5;eyeB();if(i===4)hint(touch?'1本指で回す　2本指で移動　つまむと近づく':'ドラッグで回す　右ドラッグで移動　ホイールで近づく');else if(i===8){FB=cam.aspect<1?94:70;hy=0;hp=cam.aspect<1?-.13:-.10;hint(touch?'なぞると見回す　つまむと拡大':'ドラッグで見回す　ホイールで拡大');}else if(i===5)hint(touch?'なぞると回り込み　つまむと近づく　2本指でずらす':'ドラッグで回り込み　ホイールで近づく　右ドラッグでずらす');else if(i===9)hint(touch?'つまむと拡大　なぞると見回す':'ホイールで拡大　ドラッグで見回す');else if(i===10)hint(touch?'左下を押して動かすと移動　右の目盛りで高さ　つまむと拡大':'WASDで移動　右の目盛りで高さ　ホイールで拡大');else hint(touch?'なぞると見回す　つまむと拡大　2本指で移動':'ドラッグで見回す　ホイールで拡大　右ドラッグで移動');if(tr&&trans&&(i<4||i===6||i===7))hint('いまは会場から遠い所を飛んでいます');press('#vw',b=>+b.dataset.i===i);eyeB();}
+function go(i){if(i!==10)keepHome();if(view===8&&i!==8)awayT=performance.now();view=i;const q=VIEWS[i];if(q.length>1){cam.position.set(q[1],q[2],q[3]);if(i===2&&!eye){pit=1.2;}}under(i===9||i===10&&tr);solid.visible=i!==9;if(i===10){cam.position.set(DR.x,DR.y,DR.z);npT=0;altS='';np=null;}npPin();ZM=i===9?3:1;tuner.place();$('#alt').classList.toggle('on',i===10);$('#alt').classList.toggle('ro',i!==10);$('#seeL').hidden=i!==8&&i!==5;seeShow(see);$('#seeT').textContent='透過率';$('#front').hidden=i!==8;whoS();lkS();$('#who').hidden=i!==8&&i!==5;eyeB();if(i===4)hint(touch?'1本指で回す　2本指で移動　つまむと近づく':'ドラッグで回す　右ドラッグで移動　ホイールで近づく');else if(i===8){FB=cam.aspect<1?94:70;hy=0;hp=cam.aspect<1?-.13:-.10;hint(touch?'なぞると見回す　つまむと拡大':'ドラッグで見回す　ホイールで拡大');}else if(i===5)hint(touch?'なぞると回り込み　つまむと近づく　2本指でずらす':'ドラッグで回り込み　ホイールで近づく　右ドラッグでずらす');else if(i===9)hint(touch?'つまむと拡大　なぞると見回す':'ホイールで拡大　ドラッグで見回す');else if(i===10)hint(touch?'左下を押して動かすと移動　右の目盛りで高さ　つまむと拡大':'WASDで移動　右の目盛りで高さ　ホイールで拡大');else hint(touch?'なぞると見回す　つまむと拡大　2本指で移動':'ドラッグで見回す　ホイールで拡大　右ドラッグで移動');if(tr&&trans&&(i<4||i===6||i===7))hint('いまは会場から遠い所を飛んでいます');press('#vw',b=>+b.dataset.i===i);eyeB();}
 {const d=$('#dock'),b=document.createElement('button'),m=document.createElement('div');b.id='bkB';b.type='button';b.className='mo';b.textContent='戻る';b.hidden=true;m.id='bkM';m.className='mo';m.hidden=true;
  const add=(t,f)=>{const e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=()=>{m.hidden=true;f?.();};m.append(e);return e;};
  const spot=add('飛び立った所へ',()=>{const h=BKH;if(!h)return;Object.assign(DR,{x:h.x,y:h.y,z:h.z,set:true});lifted=false;np=null;go(10);setEye(false);yaw=h.yaw;pit=h.pit;});
@@ -647,7 +648,7 @@ function go(i){if(i!==10)keepHome();if(view===8&&i!==8)awayT=performance.now();v
 for(const [i,n] of VB){const b=document.createElement('button');b.textContent=n;b.dataset.i=i;b.onclick=()=>{if(i===10){mapOpen();$('#mapN').insertAdjacentHTML('afterbegin','<b style="display:block;font-size:13px">見たい場所と高さを選べます。「上空通過」で、一番近く通る時を呼べます。</b>');return;}setEye(true);if(i===4){Object.assign(OB,{x:0,y:500,z:0,d:4600,a:-.74,e:.68});if(trans){Object.assign(OB,{x:GC.x,y:GC.y,z:GC.z,d:900,e:.5});GP.set(0,0,0);}}if(i===5)ch0();go(i);tip(i);};$('#vw').append(b);}
 // コックピットと機体追従は、初めて押した時だけ説明を出す
 const TIP={8:'機体を透かして、他の機体や万博会場を見ることができます。機体の切り替えで、各機の目線に移れます',5:'機体の切り替えで、各機のそばに移れます'},tip=i=>{if(!TIP[i])return;const k='bi_tip'+i;if(tip[i])return;tip[i]=1;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}catch{}hint(TIP[i],10000);};
-const playB=()=>{const p=play&&rate===1,b=$('#play');b.textContent=p?'❚❚':'▶';b.setAttribute('aria-label',p?'一時停止':'再生');},setPlay=v=>{play=v;playB();},setEye=v=>{eye=v;eyeB();},eyeB=()=>{const n=view!==5&&view!==8,b=$('#eye');b.disabled=!n;b.setAttribute('aria-pressed',n&&eye);};
+const playB=()=>{const p=play&&rate===1,b=$('#play');b.textContent=p?'❚❚':'▶';b.setAttribute('aria-label',p?'一時停止':'再生');},setPlay=v=>{play=v;playB();},setEye=v=>{eye=v;eyeB();},eyeB=()=>{const n=view!==5&&view!==8,b=$('#eye');b.disabled=!n;b.setAttribute('aria-pressed',n&&eye);$('#lkn').classList.toggle('on',n&&eye);};
 $('#play').onclick=()=>{if(play&&rate===1)setPlay(false);else{spSet(0);setPlay(true);}};$('#eye').onclick=()=>setEye(!eye);
 // メニュー: 上に日付と見る範囲、下に視点と時刻、左右に音量と高度。閉じるのは「閉じる」か、景色を軽くたたいた時
 const menu=v=>{document.body.classList.toggle('menu',v);$('#menu').setAttribute('aria-expanded',v);$('#menu').textContent=v?'隠す':'メニュー';areaBox();if(v){$('#hint').style.opacity=0;skMake();}};
@@ -656,7 +657,8 @@ $('#menu').onclick=()=>menu(!document.body.classList.contains('menu'));
 const TUT=[['#tJoy','移動（ジョイスティック）','左下の何もない所を押したまま指を動かすと、その方向へ歩きます。指を離すと止まります'],
 ['#tLook','見回す・拡大','景色を指でなぞると見回せます。2本の指でつまむと拡大します'],
 ['#mk','機体の位置を表示する・消す','右上の▼ボタンで、機体の位置を示す矢印を切り替えます。押すたびに 1〜6番機 → 全機 → オフ。「▼オフ」で消えます'],
-['#eye','目で追う','押すと飛行機の方へ自動で顔を向けます。景色をなぞると切れます'],
+['#eye','ロックオン','押すと飛行機の方へ自動で顔を向けます。画面をなぞっても切れません。もう一度押すと切れます'],
+['#lkn','追う機体の切り替え','‹ ›で、ロックオンする機体を選びます（全機・1〜6番機）'],
 ['#vw button[data-i="8"]','コックピット','操縦席から見ます。下に出る‹ ›で乗る機体を選び、「透過率」で機体を透かせます'],
 ['#vw button[data-i="5"]','機体追従','機体のそばを一緒に飛びます。なぞると回り込み、つまむと近づきます'],
 ['#vw button[data-i="4"]','上空','会場を空の上から見ます'],
@@ -665,7 +667,7 @@ const TUT=[['#tJoy','移動（ジョイスティック）','左下の何もな�
 ['#alt','高度','目盛りを上下に動かすと高さが変わります。「戻る」が出たら元の場所に戻れます'],
 ['#volV','音量','音の大きさを変えます'],
 ['#skW','時刻のバー','左右に動かすと見たい時刻へ移ります。丸は演目の始まりです'],
-['#over','上空通過','今の場所の近くを機体が通る、少し前へ移ります'],
+['#over','上空通過','右上のボタンです。今の場所の近くを機体が通る、少し前へ移ります'],
 ['#play','止める・再生','❚❚で止め、▶で再生します'],
 ['#shut','巻き戻し・早送り','つまみを左右に倒している間だけ働きます'],
 ['#menu','メニュー／隠す','ボタンを消して景色だけにします。「メニュー」でまた出ます'],
@@ -682,10 +684,11 @@ let pzT=0,first=false;const pzOff=()=>{clearTimeout(pzT);$('#pz').hidden=true;};
 function tDone(){$('#tut').hidden=true;tMark();menu(first);tQuiet();spSet(0);setPlay(true);if(first){first=false;$('#pz').hidden=false;pzT=setTimeout(pzOff,3000);}}
 addEventListener('pointerdown',e=>{if(e.target.id==='c'&&!e.isPrimary)pzOff();},true);
 $('#helpB').onclick=()=>tOpen(false);$('#tHow').onclick=()=>tOpen(false);$('#tPrev').onclick=()=>tStep(tI-1);$('#tNext').onclick=()=>tStep(tI+1);for(const b of document.querySelectorAll('.tGo'))b.onclick=tDone;
-// 起動した時: 大屋根リングの上(西側)で東を向き、機体マーカーと「目で追う」を入れて、一時停止
+// 起動した時: 大屋根リングの上(西側)で東を向き、機体マーカーと「ロックオン」を入れて、一時停止
 function intro(){const a=Math.PI,R=315;Object.assign(DR,{x:CX+R*Math.cos(a),y:16.6,z:CZ+R*Math.sin(a),set:true});lifted=false;np=null;go(10);setEye(true);
  first=true;mkM=0;$('#mk').textContent=MKN[0];$('#mk').setAttribute('aria-pressed',true);O(TD().ev[0].s-18);yaw=-Math.PI/2;pit=0;tOpen(true);tQuiet();}
 {let x=0,y=0;cv0.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY;});cv0.addEventListener('click',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)<8)menu(false);});}addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);});
+{const [a,,b]=$('#lkn').children,f=d=>{fo=(fo+d+7)%7;setEye(true);if(mkM!==7){mkM=fo?fo-1:6;const m=$('#mk');m.textContent=MKN[mkM];m.setAttribute('aria-pressed',true);}lkS();whoS();};a.onclick=()=>f(-1);b.onclick=()=>f(1);lkS();}
 {const [a,l,b]=$('#who').children,f=d=>{me=(me-1+d+6)%6+1;pT=0;whoS();};a.onclick=()=>f(-1);b.onclick=l.onclick=()=>f(1);}
 // 透かしを動かしている間は、効き目が見えるようにメニューを引っ込める
 for(const [k,v] of [['pointerdown',1],['pointerup',0],['pointercancel',0]])$('#see').addEventListener(k,()=>document.body.classList.toggle('peek',!!v));
@@ -732,10 +735,10 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);for(cons
 cv.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
  if(p.z)return; // つまんだ後に残った指では動かさない
  const two=!p.j&&[...pt.values()].filter(z=>!z.j);
- if(two&&two.length===2){const q=two.find(z=>z!==p),a=Math.hypot(p.x-q.x,p.y-q.y),b=Math.hypot(e.clientX-q.x,e.clientY-q.y);G2.s+=b-a;G2.x+=dx/2;G2.y+=dy/2;p.x=e.clientX;p.y=e.clientY;if(!G2.m){const z=Math.abs(G2.s),v=Math.hypot(G2.x,G2.y);if(Math.max(z,v)<12)return;G2.m=z>v*1.1?1:2;}if(G2.m===1){if(a>20)pinch(a/b);}else{if(view===4)setEye(false);slide(dx/2,dy/2);}return;}
- if(p.b){if(view===4)setEye(false);slide(dx,dy);p.x=e.clientX;p.y=e.clientY;return;}
+ if(two&&two.length===2){const q=two.find(z=>z!==p),a=Math.hypot(p.x-q.x,p.y-q.y),b=Math.hypot(e.clientX-q.x,e.clientY-q.y);G2.s+=b-a;G2.x+=dx/2;G2.y+=dy/2;p.x=e.clientX;p.y=e.clientY;if(!G2.m){const z=Math.abs(G2.s),v=Math.hypot(G2.x,G2.y);if(Math.max(z,v)<12)return;G2.m=z>v*1.1?1:2;}if(G2.m===1){if(a>20)pinch(a/b);}else{slide(dx/2,dy/2);}return;}
+ if(p.b){slide(dx,dy);p.x=e.clientX;p.y=e.clientY;return;}
  if(!p.j&&(view===4||view===5||view===8)){const k=cam.fov/FB;if(view===4){OB.a-=dx*.0052;OB.e=Math.max(.04,Math.min(1.53,OB.e+dy*.0045));}else if(view===5){CH.a-=dx*.0062;CH.e=Math.max(-1.35,Math.min(1.45,CH.e+dy*.005));}else{hy+=dx*.0045*k;hp=Math.max(-1.45,Math.min(1.45,hp+dy*.0045*k));}p.x=e.clientX;p.y=e.clientY;return;}
- if(p.j){let x=(e.clientX-p.sx)/45,y=(e.clientY-p.sy)/45;const l=Math.max(1,Math.hypot(x,y));jx=x/l;jy=y/l;joy.firstChild.style.transform=`translate(${jx*38}px,${jy*38}px)`;}else{if(Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>8)setEye(false);yaw+=(e.clientX-p.x)*.0042*cam.fov/FB;pit=Math.max(-1.45,Math.min(1.45,pit+(e.clientY-p.y)*.0042*cam.fov/FB));}p.x=e.clientX;p.y=e.clientY;});
+ if(p.j){let x=(e.clientX-p.sx)/45,y=(e.clientY-p.sy)/45;const l=Math.max(1,Math.hypot(x,y));jx=x/l;jy=y/l;joy.firstChild.style.transform=`translate(${jx*38}px,${jy*38}px)`;}else{yaw+=(e.clientX-p.x)*.0042*cam.fov/FB;pit=Math.max(-1.45,Math.min(1.45,pit+(e.clientY-p.y)*.0042*cam.fov/FB));}p.x=e.clientX;p.y=e.clientY;});
 const G2={};cv.addEventListener('pointerdown',()=>Object.assign(G2,{s:0,x:0,y:0,m:0}));const up=e=>{const p=pt.get(e.pointerId);if(p?.j){jx=jy=0;joy.hidden=true;joy.firstChild.style.transform='';}pt.delete(e.pointerId);if(!p?.j)for(const q of pt.values())if(!q.j)q.z=true;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('wheel',e=>{e.preventDefault();pinch(Math.exp(e.deltaY*.0012));},{passive:false});
 let res=1;function size(){const r=Math.min(devicePixelRatio,touch?1.6:2)*res;rd.setPixelRatio(r);rd.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?74:58;cam.updateProjectionMatrix();const k=touch?.4:.5;mir.setSize(Math.max(64,innerWidth*r*k|0),Math.max(64,innerHeight*r*k|0));}addEventListener('resize',size);size();
@@ -757,7 +760,7 @@ function step(dt){const d=TD(),ev=d.ev;if(play)now+=dt*rate;if(MP.on&&play&&perf
  for(let k=1;k<=6;k++){const o=at(show,k,now);JP[k].set(o.x,o.y,o.z);Z.set(-o.fx,-o.fy,-o.fz).normalize();X.set(-o.fz,0,o.fx).normalize();Y.crossVectors(Z,X);const c=Math.cos(o.b),q=Math.sin(o.b),x=X.clone().multiplyScalar(c).addScaledVector(Y,-q);Y.crossVectors(Z,x);MM.makeBasis(x,Y,Z).setPosition(JP[k]);JM[k].copy(MM);if(k===tk()){const v=Math.hypot(o.fx,o.fy,o.fz);ME.v+=(v*3.6-ME.v)*Math.min(1,dt*3+(ME.v?0:1));ME.y=o.y;ME.h=((Math.atan2(o.fx,-o.fz)*57.2958)%360+360)%360;ME.b=o.b;ME.p=Math.atan2(o.fy,Math.hypot(o.fx,o.fz));if(view===8||view===5&&see>.005)MM.makeScale(0,0,0);}jets.setMatrixAt(k-1,MM);if(k===me){tgt.copy(Z);}}
  GC.set(0,0,0);for(let k=1;k<=6;k++)GC.addScaledVector(JP[k],1/6);
  jets.instanceMatrix.needsUpdate=true;jets.material.envMap=jetsG.material.envMap=envP();
- // 目で追う: 今の課目に出ている機体の真ん中。描き終わったら描いた絵の真ん中を見る
+ // ロックオン: 今の課目に出ている機体の真ん中。描き終わったら描いた絵の真ん中を見る
  const f=trans?TF:act||(pv&&since<20?pv:nx||pv),who=fo?[fo]:f.m.who;
  {const b=cam.aspect<1?74:58,g=view===8?(cam.aspect<1?94:70):view===4?b:view===10&&WF?WF:view===10&&tr?b:view>5?(cam.aspect<1?93:62):f.m.k!=='phoenix'&&f.m.k!=='t360'&&view<3&&eye?(cam.aspect<1?104:84):view===5?64:b,v=(FB+=(g-FB)*Math.min(1,dt*1.2),ZM===1?FB:Math.atan(Math.tan(FB*Math.PI/360)/ZM)*360/Math.PI);SM.zm.value=Math.max(1,ZM);if(Math.abs(v-cam.fov)>.002){cam.fov=v;cam.updateProjectionMatrix();}}
  {const k=view===10?0:tk();if(k){const t=`${k}番機　高さ ${Math.round(ME.y)}m　時速 ${Math.round(ME.v/5)*5}km`+(!tr&&Math.hypot(JP[k].x,JP[k].z)>5000?'　遠くで待機中':'');if($('#num').textContent!==t)$('#num').textContent=t;}}
@@ -777,8 +780,8 @@ function draw(){rd.info.reset();if(tr){base.position.set(cam.position.x,0,cam.po
 function pan(dx,dy){const k=OB.d*2*Math.tan(cam.fov*Math.PI/360)/innerHeight,s=Math.sin(OB.a),c=Math.cos(OB.a),f=dy/Math.max(.35,Math.sin(OB.e));OB.x+=(-c*dx-s*f)*k;OB.z+=(s*dx-c*f)*k;const l=Math.hypot(OB.x,OB.z);if(!trans&&l>6000){OB.x*=6000/l;OB.z*=6000/l;}}
 const zoom=q=>{OB.d=Math.max(60,Math.min(9000,OB.d*q));};
 function loop(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;if(!calm)U.time.value+=dt;
- const f=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-jy,s=(K.KeyD?1:0)-(K.KeyA?1:0)+jx,sp=(view===10?Math.max(tr&&cam.position.y>5?12:cam.position.y>12&&!tr?14:9,Math.min(900,cam.position.y*.9)):cam.position.y>60?120:cam.position.y>12?14:9)*(K.ShiftLeft?4:1)*dt;if(view===10&&(K.KeyR||K.KeyF))altSet(DR.y*Math.exp(((K.KeyR?1:0)-(K.KeyF?1:0))*dt));if(K.ArrowLeft||K.ArrowRight){if(view===5)CH.a+=((K.ArrowLeft?1:0)-(K.ArrowRight?1:0))*dt*1.4;else setEye(false);yaw+=((K.ArrowLeft?1:0)-(K.ArrowRight?1:0))*dt*1.4;}
- if((f||s)&&view===5){chz(1-f*dt);CH.x+=s*dt*CH.d*.6;}if((f||s)&&view===4){setEye(false);pan(-s*innerHeight*.5*dt,f*innerHeight*.5*dt);}if(view!==9)cam.position.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*sp;cam.position.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*sp;
+ const f=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-jy,s=(K.KeyD?1:0)-(K.KeyA?1:0)+jx,sp=(view===10?Math.max(tr&&cam.position.y>5?12:cam.position.y>12&&!tr?14:9,Math.min(900,cam.position.y*.9)):cam.position.y>60?120:cam.position.y>12?14:9)*(K.ShiftLeft?4:1)*dt;if(view===10&&(K.KeyR||K.KeyF))altSet(DR.y*Math.exp(((K.KeyR?1:0)-(K.KeyF?1:0))*dt));if(K.ArrowLeft||K.ArrowRight){if(view===5)CH.a+=((K.ArrowLeft?1:0)-(K.ArrowRight?1:0))*dt*1.4;yaw+=((K.ArrowLeft?1:0)-(K.ArrowRight?1:0))*dt*1.4;}
+ if((f||s)&&view===5){chz(1-f*dt);CH.x+=s*dt*CH.d*.6;}if((f||s)&&view===4){pan(-s*innerHeight*.5*dt,f*innerHeight*.5*dt);}if(view!==9)cam.position.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*sp;cam.position.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*sp;
  step(dt);if(tr)cityStep(dt);if(view!==10)altDraw(cam.position.y);draw();sndStep(dt);pump(4);if(dt>0)tuner.frame(dt*1000);n++;acc+=dt;if(acc>=1){const q=n/acc;if(document.body.classList.contains('menu'))$('#st').textContent=`1秒に${Math.round(q)}コマ`+(res<.98?'・粗め':'');n=acc=0;}}
 Promise.all([['wave.png','tWave',0,1],['mask.png','tMask',0,0],['ground.jpg','tGround',1,0]].map(([u,k,s,r])=>tex(u,!!s,!!r,k!=='tMask'&&s*r!==1).then(t=>{U[k].value=t;})).concat(skyL('d12'))).then(()=>{setDay('d12');home();intro();$('#msg').hidden=true;window.__t={mZ,PS,PC,PG,pump,skyP:()=>SKP[day],area,home,floorAt,nearPass,loop_:t=>loop(t),DR,MP,mapOpen,mapPin,altSet,skMake,np:()=>np,CH,setMode,cityStep,TL,CU,loadCity,tnow:()=>now,go_:()=>TD().go,LAB,cityP:()=>cityP,busy:()=>busy,mkSnd,updSnd,snd:()=>SND,jp:()=>JP[me],st:()=>({ZM,fo,me,eye,view,x:cam.position.x,z:cam.position.z,fov:cam.fov}),JP,loadPit,jetP,jm:k=>new T.Quaternion().setFromRotationMatrix(JM[k]),OB,pan,zoom,cock:(k,s,y,p)=>{me=k;see=s;hy=y||0;hp=p??-.13;pT=0;$('#see').value=s*100;$('#seeN').textContent=Math.round(s*100)+'%';whoS();},scene,go,step,draw,setDay,O,setEye,cam,rd,set:(y,p)=>{yaw=y;pit=p;},ev:()=>TD().ev,base:()=>TD().base};rd.setAnimationLoop(loop);}).catch(e=>{console.error(e);$('#msg').textContent='読み込めませんでした。電波の良い所で開き直してください。';});
 </script></body></html>
