@@ -152,8 +152,7 @@ body:not(.menu) :is(#kix,#mk){visibility:hidden}
 #cityLd{position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:50;white-space:nowrap;padding:12px 22px;border-radius:24px;background:#0d2338e6;border:1px solid #fff9;color:#fff;font-size:15px;font-weight:700;text-shadow:none;pointer-events:none}#cityLd::after{content:"…";animation:ld 1.2s steps(4) infinite;display:inline-block;overflow:hidden;vertical-align:bottom;width:1.2em}@keyframes ld{from{width:0}to{width:1.2em}}
 #pz{position:fixed;left:50%;top:56%;transform:translate(-50%,-50%);z-index:40;pointer-events:none;width:230px;padding:10px 0 14px;border-radius:20px;background:#0d2338d9;color:#fff;text-align:center;text-shadow:none;display:flex;flex-direction:column;align-items:center;gap:4px}#pz div{position:relative;width:120px;height:90px}#pz i{position:absolute;left:46px;top:31px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff55;animation:pz 2s ease-in-out infinite alternate}#pz i+i{animation-name:pz2}@keyframes pz{from{transform:translate(-10px,8px)}to{transform:translate(-40px,30px)}}@keyframes pz2{from{transform:translate(10px,-8px)}to{transform:translate(40px,-30px)}}#pz b{font-size:16px}#pz span{font-size:13px;line-height:1.5}
 body.plan #cp{top:104px!important}
-</style><style>#kix{display:none!important}</style>
-</head><body>
+</style></head><body>
 <canvas id="c"></canvas>
 <div id="top"><div><div id="clk"></div><div id="ttl"></div><div id="sub"></div><div id="plan" hidden style="font-size:10px;line-height:13px;opacity:.9">中止になった開幕日の予定を再現<br>（実際は飛んでいません）</div></div><div id="day" class="stp mo" role="group" aria-label="日付"><button type="button" data-d="a13">4/13</button><button type="button" data-d="d12">7/12</button><button type="button" data-d="d13">7/13</button><span id="dayW">（土）</span></div><div id="area" class="mo"><button id="kix" type="button" aria-expanded="false">完全版</button><div id="pl" class="stp" role="group" aria-label="エリア" hidden><button type="button" aria-label="関空（スタート）へ">⏮</button><button type="button" aria-label="前のエリア">‹</button><button type="button" class="l"><small>エリア</small><span></span></button><button type="button" aria-label="次のエリア">›</button><button type="button" aria-label="関空（帰還）へ">⏭</button></div><div id="skC" class="stp" role="group" aria-label="演目"><button type="button" aria-label="前の演目">‹</button><button type="button" class="l"><small></small><span></span></button><button type="button" aria-label="次の演目">›</button></div><button id="mk" type="button">▼1番機</button></div></div>
 <div id="arrs"></div>
@@ -666,6 +665,7 @@ const TUT=[['#tJoy','移動（ジョイスティック）','左下の何もな�
 ['#shut','巻き戻し・早送り','つまみを左右に倒している間だけ働きます'],
 ['#menu','メニュー／隠す','ボタンを消して景色だけにします。「メニュー」でまた出ます'],
 ['#day','日付','見る日を切り替えます。4/13は中止になった開幕日の予定の再現です'],
+['#kix','完全版','関西空港を飛び立って帰るまでを、街の上を通して見ます。マップの読み込みに時間がかかります'],
 ['#skC','演目','‹ ›で前後の演目へ移ります'],
 ['#mk','機体マーカー','▼の目印を切り替えます。1〜6番機 → 全機 → オフ'],
 ['#helpB','操作説明','この説明は、いつでもここから見られます']];
