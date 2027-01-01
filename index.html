@@ -143,7 +143,7 @@ body:not(.menu) :is(#kix,#mk){visibility:hidden}
 #bkB[hidden],#bkM[hidden],#bkM button[hidden],body:not(.menu) :is(#bkB,#bkM){display:none!important}
 #tut{position:fixed;inset:0;z-index:90;touch-action:none;text-shadow:none}
 #tStart,#tCard{position:absolute;left:50%;transform:translateX(-50%);width:min(320px,84vw);display:flex;flex-direction:column;gap:12px;align-items:stretch}#tStart{top:21%}
-#tut button{min-height:46px;border-radius:23px;border:1px solid #fff;font-size:15px;font-weight:700;color:#fff;background:#0d2338d9}#tut button.tGo{background:#1f7fd0}
+#tut button{min-height:46px;border-radius:23px;border:1px solid #fff;font-size:15px;font-weight:700;color:#fff;background:#0d2338d9}#tut button.tGo{background:#1f7fd0}#tut #tStart #tHow{background:#1f7fd0}#tut #tStart .tGo{background:#0d2338d9}
 #tCard{top:21%;gap:6px;background:#fff;color:#12243a;border-radius:18px;padding:12px 14px;box-sizing:border-box;text-align:center;box-shadow:0 4px 18px #0006}#tCard small{font-size:11px;opacity:.6}#tCard b{font-size:17px;color:#d62718}#tCard p{margin:0;font-size:13.5px;line-height:1.55;min-height:4.6em}#tCard>div{display:flex;gap:10px}#tCard>div button{flex:1;background:#fff;color:#12243a;border-color:#12243a;min-height:40px}#tPrev:disabled{opacity:.3}#tCard .tGo{min-height:40px}
 .tutR{background:#e0301ee6!important;outline:3px solid #ff2a14!important;outline-offset:2px;border-color:#fff!important;box-shadow:0 0 14px 4px #ff2a14!important;color:#fff!important}
 #tJoy{position:absolute;left:125px;top:64%;width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid #ff2a14;background:#e0301e59;box-shadow:0 0 14px 4px #ff2a14}#tJoy i{position:absolute;left:35px;top:35px;width:44px;height:44px;border-radius:50%;background:#ff2a14;border:2px solid #fff;animation:tj 2.4s ease-in-out infinite}@keyframes tj{25%{transform:translateY(-30px)}50%{transform:translateX(30px)}75%{transform:translateX(-30px)}}
@@ -406,7 +406,7 @@ let npT=0;function droneStep(dt){
 // 真下から: 機体(全体なら真ん中)の真下の地面。進む向きが画面の上
 function underStep(who){const c=fo?X.copy(JP[fo]):who.reduce((s,k)=>s.addScaledVector(JP[k],1/who.length),X.set(0,0,0)),o=at(show,fo||who[0],now);cam.position.set(c.x,1.7,c.z);if(eye){yaw=Math.atan2(-o.fx,-o.fz);pit=1.5706;}}
 // 下から見る時は、街の照り返しで腹が見える明るさにする
-const HG=[hemi.groundColor.clone(),new T.Color(0xe6e0d2)],under=v=>{hemi.groundColor.copy(HG[v?1:0]);hemi.intensity=v?2.6:1.5;jets.material.envMapIntensity=v?1.1:.55;};
+const HG=[hemi.groundColor.clone(),new T.Color(0xe6e0d2)],under=v=>{hemi.groundColor.copy(HG[v?1:0]);hemi.intensity=v?2.6:day==='a13'?2.2:1.5;jets.material.envMapIntensity=v?1.1:.55;};
 // ---- 地図 ----
 const MPS={true:{e:3000,n:-3000,s:60},false:{e:0,n:40,s:2.7}},MP={e:3000,n:-3000,s:60,pe:null,pn:null,on:false,base:null,sea:null,vsea:null,T:new Map()},mc_=$('#mapC');
 const m2=(e,n)=>[(e-MP.e)/MP.s+mc_.clientWidth/2,(MP.n-n)/MP.s+mc_.clientHeight/2];
@@ -590,7 +590,7 @@ let tr=false,trans=false;const TD=()=>(tr?TOUR:DAYS)[day],GC=V3(0,0,0),GP=V3(0,0
 const O=q=>{now=Math.max(0,Math.min(TD().len,q));cityT=0;};
 function press(sel,f){for(const b of $(sel).querySelectorAll('button'))b.setAttribute('aria-pressed',!!f(b));}
 // 太陽: 4月13日は正午すぎ(方位184度、高さ64度)、7月は15時
-function sunFor(k){SUN.copy(k==='a13'?dir(184,64.3):dir(263.5,49.6));sunL.position.copy(SUN);}
+let sunI0;function sunFor(k){sunL.intensity=(sunI0??=sunL.intensity)*(k==='a13'?.3:1);hemi.intensity=k==='a13'?2.2:1.5;SUN.copy(k==='a13'?dir(184,64.3):dir(263.5,49.6));sunL.position.copy(SUN);}
 function setDay(k){day=k;sunFor(k);show=shows[k+tr]??=build(TD());const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(show.xyz,3));g.setAttribute('q',new T.BufferAttribute(show.q,3));smoke.geometry.dispose();smoke.geometry=g;dayUI(k);if(SK[k])U.tSky.value=SK[k];else skyL(k);if(view===6||view===7)go(k==='d13'?7:6);if(!tr&&view===10&&!DR.set)home();
  cur=null;$('#ttl').textContent='';O(tr?0:TD().ev[0].s-20);skMake();np=null;}
 const jump=g=>{O(g.t-(g.ev===undefined?(g.t?12:0):2));GP.set(0,0,0);setPlay(true);};
@@ -614,7 +614,11 @@ let plO=-1;function plHead(){const k=plAt();if(k===plO)return;plO=k;const c=$('#
 {const c=$('#pl').children;c[0].onclick=()=>plTo(0);c[1].onclick=()=>plTo(plAt()-1);c[2].onclick=()=>plTo(plAt());c[3].onclick=()=>plTo(plAt()+1);c[4].onclick=()=>plTo(PLN.length-1);}
 
 function dayUI(k){for(const b of $('#day').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.d===k);$('#dayW').textContent=k==='d12'?'（土）':'（日）';$('#plan').hidden=k!=='a13';document.body.classList.toggle('plan',k==='a13');}
-for(const b of $('#day').querySelectorAll('button'))b.onclick=()=>{if(day!==b.dataset.d)setDay(b.dataset.d);setPlay(true);};
+// 日を切り替えたら、中央に日付・時刻・天候を数秒出す
+const DI={a13:['4月13日（日）','12:00（予定）','小雨（飛行は中止）'],d12:['7月12日（土）','15:00','快晴'],d13:['7月13日（日）','15:00','晴れ']};let diT=0,diE;
+const dayCard=k=>{if(!diE){diE=document.createElement('div');diE.id='dcard';diE.setAttribute('role','status');diE.style.cssText='position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:30;pointer-events:none;text-align:center;white-space:nowrap;color:#fff;background:#0d2338cc;border:1px solid #fff8;border-radius:16px;padding:14px 26px;line-height:1.5;transition:opacity .5s;opacity:0';document.body.append(diE);}
+ const [d,t,w]=DI[k];diE.innerHTML=`<div style="font-size:24px;font-weight:700">${d}</div><div style="font-size:20px">${t}</div><div style="font-size:16px">${w}</div>`;diE.style.opacity=1;clearTimeout(diT);diT=setTimeout(()=>diE.style.opacity=0,3000);};
+for(const b of $('#day').querySelectorAll('button'))b.onclick=()=>{if(day!==b.dataset.d){setDay(b.dataset.d);dayCard(b.dataset.d);}setPlay(true);};
 $('#kix').onclick=()=>{area(!tr);hint(tr?'完全版：‹ › で飛行ポイントを選べます':'会場版に戻りました',5000);};
 let yaw=0,pit=0;const cv0=$('#c');
 // 見上げる時の透かし(地上・屋上・真下)。コックピット・機体追従の透かしとは別の値。会場ビューアの中でだけ出す
