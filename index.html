@@ -152,6 +152,16 @@ body:not(.menu) :is(#kix,#mk){visibility:hidden}
 #cityLd{position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:50;white-space:nowrap;padding:12px 22px;border-radius:24px;background:#0d2338e6;border:1px solid #fff9;color:#fff;font-size:15px;font-weight:700;text-shadow:none;pointer-events:none}#cityLd::after{content:"…";animation:ld 1.2s steps(4) infinite;display:inline-block;overflow:hidden;vertical-align:bottom;width:1.2em}@keyframes ld{from{width:0}to{width:1.2em}}
 #pz{position:fixed;left:50%;top:56%;transform:translate(-50%,-50%);z-index:40;pointer-events:none;width:230px;padding:10px 0 14px;border-radius:20px;background:#0d2338d9;color:#fff;text-align:center;text-shadow:none;display:flex;flex-direction:column;align-items:center;gap:4px}#pz div{position:relative;width:120px;height:90px}#pz i{position:absolute;left:46px;top:31px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff55;animation:pz 2s ease-in-out infinite alternate}#pz i+i{animation-name:pz2}@keyframes pz{from{transform:translate(-10px,8px)}to{transform:translate(-40px,30px)}}@keyframes pz2{from{transform:translate(10px,-8px)}to{transform:translate(40px,-30px)}}#pz b{font-size:16px}#pz span{font-size:13px;line-height:1.5}
 body.plan #cp{top:104px!important}
+#dock{grid-template-columns:86px 104px minmax(0,300px);justify-content:center;column-gap:4px;row-gap:3px}#ctx{grid-column:1/-1;grid-row:1}
+#lkT{grid-column:1;grid-row:2;align-self:stretch;justify-self:stretch;display:flex;align-items:center;padding:4px 4px 2px;box-sizing:border-box}
+#lkN{grid-column:1/3;grid-row:3;align-self:stretch;justify-self:stretch;display:flex;align-items:center;gap:1px;padding:2px 4px;box-sizing:border-box;min-height:38px}
+#vw{grid-column:2/-1;grid-row:2;justify-self:stretch;align-self:center}#dock #vw button{flex:1 1 auto;min-width:0!important;padding:0 4px!important}
+#skR{grid-column:3;grid-row:3;justify-self:stretch;min-width:0}
+#dock #btn{grid-column:1/-1;grid-row:4;justify-self:stretch;width:100%;max-width:520px;margin:0 auto}#dock #btn>#shut{flex:1 1 auto;width:auto!important;max-width:none}
+#dock #lkT #eye{pointer-events:auto;width:100%;height:30px;border-radius:999px;border:2px solid #ff3b2b;background:#0d23381f;color:#fff;font-size:12px;font-weight:700;padding:0;text-shadow:0 0 4px #000,0 1px 2px #000c}#dock #lkT #eye[aria-pressed=true]{background:#e0301e;text-shadow:none}
+#dock #lkN button{flex:1;min-width:0;height:30px;padding:0;border-radius:999px;border:2px solid transparent;background:#0d23381f;color:#fff;font-size:13px;font-weight:700;pointer-events:auto;text-shadow:0 0 4px #000,0 1px 2px #000c}#dock #lkN button[aria-pressed=true]{border-color:#ff3b2b}#dock #lkN.on button[aria-pressed=true]{background:#e0301e;text-shadow:none}
+#dock #lkN button[data-v="0"]{font-size:10px;line-height:11px}#lkF{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}#lkF path{fill:none;stroke:#fff;stroke-width:2}
+#dock.near #lkT,#dock.near #lkN,#dock.near #lkF,body:not(.menu) #lkT,body:not(.menu) #lkN,body:not(.menu) #lkF,body.peek #lkT,body.peek #lkN,body.peek #lkF{display:none}#dock.near #vw,#dock.near #skR{grid-column:1/-1}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="top"><div><div id="clk"></div><div id="ttl"></div><div id="sub"></div><div id="plan" hidden style="font-size:10px;line-height:13px;opacity:.9">中止になった開幕日の予定を再現<br>（実際は飛んでいません）</div></div><div id="day" class="stp mo" role="group" aria-label="日付"><button type="button" data-d="a13">4/13</button><button type="button" data-d="d12">7/12</button><button type="button" data-d="d13">7/13</button><span id="dayW">（土）</span></div><div id="area" class="mo"><button id="kix" type="button" aria-expanded="false">完全版</button><div id="pl" class="stp" role="group" aria-label="エリア" hidden><button type="button" aria-label="関空（スタート）へ">⏮</button><button type="button" aria-label="前のエリア">‹</button><button type="button" class="l"><small>エリア</small><span></span></button><button type="button" aria-label="次のエリア">›</button><button type="button" aria-label="関空（帰還）へ">⏭</button></div><div id="skC" class="stp" role="group" aria-label="演目"><button type="button" aria-label="前の演目">‹</button><button type="button" class="l"><small></small><span></span></button><button type="button" aria-label="次の演目">›</button></div><button id="mk" type="button">▼1番機</button></div></div>
@@ -165,8 +175,8 @@ body.plan #cp{top:104px!important}
 <button id="over" class="pill mo" type="button" aria-label="今いる地点の上空を通る少し前へ">上空<br>通過</button>
 <div id="dock">
 <div id="ctx"><div id="who" class="stp " role="group" aria-label="機体"><button type="button" aria-label="前へ">‹</button><button type="button" class="l"></button><button type="button" aria-label="次へ">›</button></div><label class="sl" id="seeL"><span id="seeT">機体透かし</span><input id="see" type="range" min="0" max="100" value="0"><span id="seeN">0%</span><button id="front" type="button">正面</button></label><button id="shade" class="pill" type="button" hidden>シェード：開く</button></div>
-<div id="vw" class="mo" role="group" aria-label="視点"><button id="eye" type="button">ロックオン</button></div>
-<div id="skR"><div id="lkn" class="mo" role="group" aria-label="ロックオンする機体"><button type="button" aria-label="前の機体">‹</button><b></b><button type="button" aria-label="次の機体">›</button></div><div id="skW" class="mo"><div id="skT"><div id="skB"></div><div id="skM"></div><div id="skP"></div><input id="skI" type="range" min="0" max="100" step="1" value="0" aria-label="時刻"></div><div id="skU" hidden></div></div></div>
+<div id="lkT" class="mo"><button id="eye" type="button">ロックオン</button></div><div id="lkN" class="mo" role="group" aria-label="ロックオンする機体"><button type="button" data-v="0" aria-label="全機">全<br>機</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><svg id="lkF" aria-hidden="true"><path/></svg><div id="vw" class="mo" role="group" aria-label="視点"></div>
+<div id="skR"><div id="skW" class="mo"><div id="skT"><div id="skB"></div><div id="skM"></div><div id="skP"></div><input id="skI" type="range" min="0" max="100" step="1" value="0" aria-label="時刻"></div><div id="skU" hidden></div></div></div>
 <div id="btn"><button id="play" class="pill mo" type="button" aria-label="一時停止">❚❚</button><label id="shut" class="mo"><span id="shN">⏪　⏩</span><input id="shI" type="range" min="-3" max="3" step="1" value="0" aria-label="巻き戻し・早送り"></label><button id="menu" type="button" aria-expanded="false">メニュー</button><button id="helpB" type="button" class="pill">操作説明</button></div></div>
 <div id="cr"><span id="crT"></span><span class="mo"><span id="crN"></span><span id="st"></span></span></div>
 <div id="map" hidden><canvas id="mapC"></canvas><div id="mapH"><span id="mapT"></span><button id="mapX" type="button">閉じる</button></div><div id="mapZ"><button id="mapP" type="button" aria-label="地図を大きく">＋</button><button id="mapM" type="button" aria-label="地図を小さく">－</button></div><div id="mapF"><div class="row" id="mapS" role="group" aria-label="主な場所"></div><div id="mapB"><button id="mapR" type="button">戻る</button><button id="mapGo" type="button" disabled>ここから見る</button></div><small id="mapN"></small></div></div>
@@ -512,7 +522,7 @@ function padNav(){let g=null;try{g=[...navigator.getGamepads()].find(p=>p&&p.con
  if(!(PN.el&&pnAdjust(PN.el,dx,dy)))pnMove(dx,dy);}
 // 縦画面: 帯を指で滑らせる(左へ滑らせると先へ)。押しただけの時は、その場所へ
 function skSlide(){return innerHeight>innerWidth;}
-let skX='';function skPos(){const T_=$('#skT');let x='';if(skSlide()){const w=$('#skW').clientWidth,tw=T_.clientWidth;x=`translateX(${(w/2-19-(+skI.value)/(+skI.max||1)*(tw-38)).toFixed(1)}px)`;}if(x!==skX)T_.style.transform=skX=x;}
+let skX='';function skPos(){const T_=$('#skT');let x='';if(skSlide()){const w=$('#skW').clientWidth,tw=T_.clientWidth;x=`translateX(${Math.min(0,Math.max(w-tw,w/2-19-(+skI.value)/(+skI.max||1)*(tw-38))).toFixed(1)}px)`;}if(x!==skX)T_.style.transform=skX=x;}
 {const W_=$('#skW');let d=null;const set=v=>{skI.value=Math.max(0,Math.min(+skI.max,v));skI.dispatchEvent(new Event('input'));skPos();},per=px=>px/($('#skT').clientWidth-38)*+skI.max;
  W_.addEventListener('pointerdown',e=>{if(!skSlide())return;d={x:e.clientX,v:+skI.value,moved:false};try{W_.setPointerCapture(e.pointerId);}catch{}skD=true;skBub();});
  W_.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4)d.moved=true;if(d.moved)set(d.v-per(dx));});
@@ -632,7 +642,7 @@ const CH={a:0,e:0,d:0,x:0,y:0},ch0=()=>Object.assign(CH,{x:0,y:0},tr?{a:2.7,e:.4
 let hintT=0;const hint=(s,t=6000)=>{const h=$('#hint');h.textContent=s;h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,t);};
 // 望遠: 地上の場所とコックピット。倍率ZM。 追う機体: fo(0=全体)、乗る・そばを飛ぶ機体: me
 let cur=null;let ZM=1,FB=cam.fov,fo=0,WF=0;const lens=q=>{ZM=Math.max(.7,Math.min(view===8?6:16,ZM*q));hint(ZM.toFixed(1)+'倍',900);};
-const lkS=()=>{$('#lkn b').textContent=fo?fo+'番機':'全機';$('#lkn').hidden=view===5||view===8;},near_=()=>view===5||view===8,tk=()=>near_()?me:fo,whoS=()=>{const k=tk();$('#who .l').textContent=me+'番機';$('#num').hidden=!k&&view!==10;$('#num').textContent='';};
+const lkS=()=>{for(const c of $('#lkN').children)c.setAttribute('aria-pressed',+c.dataset.v===fo);$('#lkN').classList.toggle('on',eye);$('#dock').classList.toggle('near',view===5||view===8);lkF();},near_=()=>view===5||view===8,tk=()=>near_()?me:fo,whoS=()=>{const k=tk();$('#who .l').textContent=me+'番機';$('#num').hidden=!k&&view!==10;$('#num').textContent='';};
 // 2本指で横にずらす: 指でつかんだ景色を動かす向き
 function slide(dx,dy){if(view===4){pan(dx,dy);return;}if(view===5){const k=CH.d*2*Math.tan(cam.fov*Math.PI/360)/innerHeight;CH.x=Math.max(-80,Math.min(80,CH.x-dx*k));CH.y=Math.max(-80,Math.min(80,CH.y+dy*k));return;}if(view===8||view===9)return;const k=view===10?Math.max(.15,cam.position.y*.0022):cam.position.y>60?1.5:cam.position.y>12?.22:.15,S=Math.sin(yaw),C=Math.cos(yaw);cam.position.x+=(-dx*C-dy*S)*k;cam.position.z+=(dx*S-dy*C)*k;}
 const pinch=q=>{view===4?zoom(q):view===5?chz(q):lens(1/q);};
@@ -645,10 +655,10 @@ function go(i){if(i!==10)keepHome();if(view===8&&i!==8)awayT=performance.now();v
  add('地図で選ぶ',()=>mapOpen());
  b.onclick=()=>{m.hidden=!m.hidden;};d.append(b,m);
  setInterval(()=>{const off=!(view!==10||lifted);if(b.hidden!==off)b.hidden=off;if(off)m.hidden=true;spot.hidden=!BKH;},200);}
-for(const [i,n] of VB){const b=document.createElement('button');b.textContent=n;b.dataset.i=i;b.onclick=()=>{if(i===10){mapOpen();$('#mapN').insertAdjacentHTML('afterbegin','<b style="display:block;font-size:13px">見たい場所と高さを選べます。「上空通過」で、一番近く通る時を呼べます。</b>');return;}setEye(true);if(i===4){Object.assign(OB,{x:0,y:500,z:0,d:4600,a:-.74,e:.68});if(trans){Object.assign(OB,{x:GC.x,y:GC.y,z:GC.z,d:900,e:.5});GP.set(0,0,0);}}if(i===5)ch0();go(i);tip(i);};$('#vw').append(b);}
+for(const [i,n] of VB){const b=document.createElement('button');b.textContent=n;b.dataset.i=i;b.onclick=()=>{if(i===10){mapOpen();$('#mapN').insertAdjacentHTML('afterbegin','<b style="display:block;font-size:13px">見たい場所と高さを選べます。「上空通過」で、一番近く通る時を呼べます。</b>');return;}if(view===i){setEye(true);go(10);return;}setEye(true);if(i===4){Object.assign(OB,{x:0,y:500,z:0,d:4600,a:-.74,e:.68});if(trans){Object.assign(OB,{x:GC.x,y:GC.y,z:GC.z,d:900,e:.5});GP.set(0,0,0);}}if(i===5)ch0();go(i);tip(i);};$('#vw').append(b);}
 // コックピットと機体追従は、初めて押した時だけ説明を出す
 const TIP={8:'機体を透かして、他の機体や万博会場を見ることができます。機体の切り替えで、各機の目線に移れます',5:'機体の切り替えで、各機のそばに移れます'},tip=i=>{if(!TIP[i])return;const k='bi_tip'+i;if(tip[i])return;tip[i]=1;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}catch{}hint(TIP[i],10000);};
-const playB=()=>{const p=play&&rate===1,b=$('#play');b.textContent=p?'❚❚':'▶';b.setAttribute('aria-label',p?'一時停止':'再生');},setPlay=v=>{play=v;playB();},setEye=v=>{eye=v;eyeB();},eyeB=()=>{const n=view!==5&&view!==8,b=$('#eye');b.disabled=!n;b.setAttribute('aria-pressed',n&&eye);$('#lkn').classList.toggle('on',n&&eye);};
+const playB=()=>{const p=play&&rate===1,b=$('#play');b.textContent=p?'❚❚':'▶';b.setAttribute('aria-label',p?'一時停止':'再生');},setPlay=v=>{play=v;playB();},setEye=v=>{eye=v;eyeB();},eyeB=()=>{const n=view!==5&&view!==8,b=$('#eye');b.disabled=!n;b.setAttribute('aria-pressed',n&&eye);lkS();};
 $('#play').onclick=()=>{if(play&&rate===1)setPlay(false);else{spSet(0);setPlay(true);}};$('#eye').onclick=()=>setEye(!eye);
 // メニュー: 上に日付と見る範囲、下に視点と時刻、左右に音量と高度。閉じるのは「閉じる」か、景色を軽くたたいた時
 const menu=v=>{document.body.classList.toggle('menu',v);$('#menu').setAttribute('aria-expanded',v);$('#menu').textContent=v?'隠す':'メニュー';areaBox();if(v){$('#hint').style.opacity=0;skMake();}};
@@ -658,11 +668,11 @@ const TUT=[['#tJoy','移動（ジョイスティック）','左下の何もな�
 ['#tLook','見回す・拡大','景色を指でなぞると見回せます。2本の指でつまむと拡大します'],
 ['#mk','機体の位置を表示する・消す','右上の▼ボタンで、機体の位置を示す矢印を切り替えます。押すたびに 1〜6番機 → 全機 → オフ。「▼オフ」で消えます'],
 ['#eye','ロックオン','押すと飛行機の方へ自動で顔を向けます。画面をなぞっても切れません。もう一度押すと切れます'],
-['#lkn','追う機体の切り替え','‹ ›で、ロックオンする機体を選びます（全機・1〜6番機）'],
-['#vw button[data-i="8"]','コックピット','操縦席から見ます。下に出る‹ ›で乗る機体を選び、「透過率」で機体を透かせます'],
-['#vw button[data-i="5"]','機体追従','機体のそばを一緒に飛びます。なぞると回り込み、つまむと近づきます'],
-['#vw button[data-i="4"]','上空','会場を空の上から見ます'],
-['#vw button[data-i="9"]','真下','真下から空を見上げます'],
+['#lkN','追う機体の番号','番号を押すと、その機体にロックオンして矢印の目印も合わせます。同じ番号をもう一度押すと解除します'],
+['#vw button[data-i="8"]','コックピット','操縦席から見ます。下に出る‹ ›で乗る機体を選び、「透過率」で機体を透かせます。もう一度押すと元の画面に戻ります'],
+['#vw button[data-i="5"]','機体追従','機体のそばを一緒に飛びます。なぞると回り込み、つまむと近づきます。もう一度押すと元の画面に戻ります'],
+['#vw button[data-i="4"]','上空','会場を空の上から見ます。もう一度押すと元の画面に戻ります'],
+['#vw button[data-i="9"]','真下','真下から空を見上げます。もう一度押すと元の画面に戻ります'],
 ['#vw button[data-i="10"]','地図','立つ場所を地図で選び、「ここから見る」を押します'],
 ['#alt','高度','目盛りを上下に動かすと高さが変わります。「戻る」が出たら元の場所に戻れます'],
 ['#volV','音量','音の大きさを変えます'],
@@ -688,7 +698,12 @@ $('#helpB').onclick=()=>tOpen(false);$('#tHow').onclick=()=>tOpen(false);$('#tPr
 function intro(){const a=Math.PI,R=315;Object.assign(DR,{x:CX+R*Math.cos(a),y:16.6,z:CZ+R*Math.sin(a),set:true});lifted=false;np=null;go(10);setEye(true);
  first=true;mkM=0;$('#mk').textContent=MKN[0];$('#mk').setAttribute('aria-pressed',true);O(TD().ev[0].s-18);yaw=-Math.PI/2;pit=0;tOpen(true);tQuiet();}
 {let x=0,y=0;cv0.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY;});cv0.addEventListener('click',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)<8)menu(false);});}addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);});
-{const [a,,b]=$('#lkn').children,f=d=>{fo=(fo+d+7)%7;setEye(true);if(mkM!==7){mkM=fo?fo-1:6;const m=$('#mk');m.textContent=MKN[mkM];m.setAttribute('aria-pressed',true);}lkS();whoS();};a.onclick=()=>f(-1);b.onclick=()=>f(1);lkS();}
+// 下段の番号: その機体にロックオンして目印も合わせる。同じ番号をもう一度で解除
+for(const c of $('#lkN').children)c.onclick=()=>{const v=+c.dataset.v;if(fo===v&&eye){mkM=7;setEye(false);}else{fo=v;mkM=v?v-1:6;setEye(true);}const m=$('#mk');m.textContent=MKN[mkM];m.setAttribute('aria-pressed',mkM<7);whoS();};
+// ロックオンと番号を囲む白い枠(上が短く、下が長い形)
+function lkF(){const p=$('#lkF path'),t=$('#lkT'),n=$('#lkN');if(!t.offsetWidth){p.setAttribute('d','');return;}const x=n.offsetLeft,r=14,x1=t.offsetLeft+t.offsetWidth,x2=x+n.offsetWidth,y0=t.offsetTop,y1=n.offsetTop,y2=y1+n.offsetHeight;
+ p.setAttribute('d',`M${x} ${y0+r}Q${x} ${y0} ${x+r} ${y0}H${x1-r}Q${x1} ${y0} ${x1} ${y0+r}V${y1-6}Q${x1} ${y1} ${x1+6} ${y1}H${x2-r}Q${x2} ${y1} ${x2} ${y1+r}V${y2-r}Q${x2} ${y2} ${x2-r} ${y2}H${x+r}Q${x} ${y2} ${x} ${y2-r}Z`);}
+new ResizeObserver(()=>lkF()).observe($('#dock'));new MutationObserver(()=>requestAnimationFrame(lkF)).observe(document.body,{attributes:true,attributeFilter:['class']});lkS();
 {const [a,l,b]=$('#who').children,f=d=>{me=(me-1+d+6)%6+1;pT=0;whoS();};a.onclick=()=>f(-1);b.onclick=l.onclick=()=>f(1);}
 // 透かしを動かしている間は、効き目が見えるようにメニューを引っ込める
 for(const [k,v] of [['pointerdown',1],['pointerup',0],['pointercancel',0]])$('#see').addEventListener(k,()=>document.body.classList.toggle('peek',!!v));
