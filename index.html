@@ -172,7 +172,7 @@ body.plan #cp{top:104px!important}
 <div id="cityLd" role="status" hidden>マップ読み込み中</div>
 <div id="pz" hidden><div><i></i><i></i></div><b>拡大・縮小</b><span>2本の指を広げると拡大<br>閉じると縮小</span></div>
 <div id="tut" hidden><div id="tLook" hidden></div><div id="tJoy" hidden><i></i></div>
-<div id="tStart"><button type="button" id="tHow">操作説明</button><button type="button" class="tGo">ブルーインパルスを見る</button></div>
+<div id="tStart"><div style="color:#fff;background:#0d2338d9;border-radius:16px;padding:10px 14px;text-align:center;line-height:1.6"><div style="font-size:14px;font-weight:700;word-break:auto-phrase">🔊 実際の万博会場での臨場感を体験して頂く為に、スピーカーのボリュームを上げてご鑑賞頂く事を推奨しています</div><div style="font-size:11.5px;margin-top:4px;opacity:.85">（iPhoneはマナーモードを解除してください）</div></div><button type="button" id="tHow">操作説明</button><button type="button" class="tGo">ブルーインパルスを見る</button></div>
 <div id="tCard" hidden><small id="tN"></small><b id="tT"></b><p id="tD"></p><div><button type="button" id="tPrev">戻る</button><button type="button" id="tNext">次へ</button></div><button type="button" class="tGo">ブルーインパルスを見る</button></div></div>
 <div id="msg">空と飛行機を準備しています…</div>
 <script>{const F=window.fetch.bind(window);window.fetch=(i,o)=>{const u=typeof i==='string'?i:i.url||String(i);if(!/\.(bin|glb)$/.test(u))return F(i,o);return F(u+'.json').then(r=>r.ok?r.json().then(a=>new Response(Uint8Array.from(atob(a[0]),c=>c.charCodeAt(0)))):r);};}</script>
